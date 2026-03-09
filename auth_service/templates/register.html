@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Регистрация компании</h2>
+<form method="post">
+    <div>
+        <label>ИНН компании (10 или 12 цифр):</label>
+        <input type="text" name="inn" required pattern="\d{10,12}" title="10 или 12 цифр">
+    </div>
+    <div>
+        <label>Название компании:</label>
+        <input type="text" name="company_name" required>
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" name="email" required>
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input type="password" name="password" required>
+    </div>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+{% endblock %}

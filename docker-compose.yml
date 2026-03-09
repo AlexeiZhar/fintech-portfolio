@@ -1,0 +1,21 @@
+version: '3.8' 
+ 
+services: 
+  auth_service: 
+    build: ./auth_service 
+    ports: 
+      - "5000:5000" 
+    environment: 
+      - PRODUCT_SERVICE_URL=http://product_service:5001 
+      - APPLICATION_SERVICE_URL=http://application_service:5002 
+    depends_on: 
+      - product_service 
+      - application_service 
+  product_service: 
+    build: ./product_service 
+    ports: 
+      - "5001:5001" 
+  application_service: 
+    build: ./application_service 
+    ports: 
+      - "5002:5002" 

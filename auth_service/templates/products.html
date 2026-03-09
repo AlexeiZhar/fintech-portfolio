@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Наши продукты</h2>
+<ul>
+    {% for product in products %}
+    <li><a href="/products/{{ product.slug }}">{{ product.name }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

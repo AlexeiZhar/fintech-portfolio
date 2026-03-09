@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{% if product %}
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <h3>Требования:</h3>
+    <ul>
+    {% for req in product.requirements %}
+        <li>{{ req }}</li>
+    {% endfor %}
+    </ul>
+    <p><strong>Ставка:</strong> {{ product.interest_rate }}</p>
+    <p><strong>Максимальная сумма:</strong> {{ product.max_amount }}</p>
+
+    {% if session.company_id %}
+        <h3>Оставить заявку</h3>
+        <form id="application-form">
+            <input type="hidden" id="product_slug" value="{{ product.slug }}">
+            <div>
+                <label>Ваше имя:</label>
+                <input type="text" id="contact_name" required>
+            </div>
+            <div>
+                <label>Телефон:</label>
+                <input type="tel" id="contact_phone" required>
+            </div>
+            <button type="submit">Отправить заявку</button>
+        </form>
+        <div id="result"></div>
+
+        <script>
+        document.getElementById('application-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                product_slug: document.getElementById('product_slug').value,
+                contact_name: document.getElementById('contact_name').value,
+                contact_phone: document.getElementById('contact_phone').value
+            };
+            const response = await fetch('/api/apply', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            });
+            const result = await response.json();
+            document.getElementById('result').innerText = response.ok ? 'Заявка отправлена!' : 'Ошибка: ' + result.error;
+        });
+        </script>
+    {% else %}
+        <p><a href="/login">Войдите</a>, чтобы оставить заявку.</p>
+    {% endif %}
+{% else %}
+    <p>Продукт не найден</p>
+{% endif %}
+{% endblock %}
